@@ -1,1 +1,0 @@
-empresa de pokemon
