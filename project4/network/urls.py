@@ -17,3 +17,4 @@ urlpatterns = [
     path("api/posts/<int:post_id>/edit", views.edit_post, name="edit_post"),
     path("api/posts/<int:post_id>/like", views.toggle_like, name="toggle_like"),
 ]
+ 
