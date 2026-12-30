@@ -1,0 +1,61 @@
+{% for post in page_obj %}
+<div class="card mb-3" id="post-card-{{ post.id }}">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <a href="{% url 'profile' post.author.username %}" class="font-weight-bold text-dark">
+                @{{ post.author.username }}
+            </a>
+            <small class="text-muted">{{ post.created_at|date:"d M Y, H:i" }}</small>
+        </div>
+
+        <p class="card-text mb-2" id="post-content-{{ post.id }}">{{ post.content }}</p>
+
+        <div id="edit-area-{{ post.id }}" class="d-none mb-2">
+            <textarea class="form-control mb-2" id="edit-textarea-{{ post.id }}" rows="3">{{ post.content }}</textarea>
+            <button class="btn btn-sm btn-primary save-edit-btn" data-post-id="{{ post.id }}">Save</button>
+            <button class="btn btn-sm btn-secondary cancel-edit-btn" data-post-id="{{ post.id }}">Cancel</button>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            {% if user.is_authenticated %}
+                <button
+                    class="btn btn-sm {% if user in post.likes.all %}btn-danger{% else %}btn-outline-danger{% endif %} like-btn mr-2"
+                    data-post-id="{{ post.id }}"
+                >
+                    ♥ <span id="like-count-{{ post.id }}">{{ post.likes.count }}</span>
+                </button>
+            {% else %}
+                <span class="text-muted mr-2">♥ {{ post.likes.count }}</span>
+            {% endif %}
+
+            {% if user == post.author %}
+                <button class="btn btn-sm btn-outline-secondary edit-btn" data-post-id="{{ post.id }}">
+                    Edit
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+    <p class="text-muted">Nenhum post encontrado.</p>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+<nav aria-label="Paginação">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            </li>
+        {% endif %}
+        <li class="page-item disabled">
+            <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        </li>
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
