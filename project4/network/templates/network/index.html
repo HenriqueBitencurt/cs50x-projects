@@ -1,5 +1,25 @@
 {% extends "network/layout.html" %}
 
 {% block body %}
-    TODO
+    <h2 class="mb-3">{{ page_title }}</h2>
+
+    {% if user.is_authenticated and show_compose %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <form action="{% url 'create_post' %}" method="post">
+                    {% csrf_token %}
+                    <textarea
+                        name="content"
+                        class="form-control mb-2"
+                        rows="3"
+                        placeholder="O que está a acontecer?"
+                        required
+                    ></textarea>
+                    <button type="submit" class="btn btn-dark">Post</button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+    {% include "network/posts_list.html" %}
 {% endblock %}
